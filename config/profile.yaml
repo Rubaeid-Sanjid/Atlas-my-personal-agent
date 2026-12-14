@@ -1,0 +1,184 @@
+# ============================================================
+# Job agent config. Edit freely; no code change needed.
+# ============================================================
+
+candidate:
+  name: Sheikh Rubaeid Sanjid
+  location: Bangladesh
+  email: rubaeid.sanjid@gmail.com   # used later when sending applications
+  years_experience: 1.2    # Softvence, Aug 2025 - Oct 2026 per CV (confirm)
+  education: "BSc in CSE (American International University-Bangladesh), graduated Jan 2026, CGPA 3.60/4.00"
+
+# CV rules (used in Step 3, CV tailoring). Kept here so there is one source of truth.
+cv_rules:
+  - "Softvence IT Limited bullets: Shopify / Liquid / theme customization, store setup, product research, client communication ONLY."
+  - "React / Node / MongoDB / Firebase skills go ONLY in a separate 'Project Work' section (ClassNet, EduScholar). Never fold them into Softvence bullets."
+
+# ---------------- where to look ----------------
+sources:
+  enabled: [remotive, remoteok, weworkremotely, jobicy, arbeitnow, rss]
+  # Used as search queries (Remotive/Jobicy) and as a relevance filter (RemoteOK/Arbeitnow)
+  search_terms: [shopify, liquid, frontend, front-end, react, ecommerce, "web developer"]
+  # Any RSS/Atom feed of job circulars (govt/bank/private). Add feeds you trust; none are enabled by default
+  # because I could not verify live feeds from my sandbox. Format: - {name: bdgovtjob, url: https://.../feed/}
+  rss_feeds: []
+  we_work_remotely_feeds:
+    - https://weworkremotely.com/categories/remote-front-end-programming-jobs.rss
+    - https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss
+    - https://weworkremotely.com/categories/remote-design-jobs.rss
+
+gmail:
+  enabled: true
+  days: 7                  # how far back to read alert emails
+  max_messages: 50         # per rule
+  # One rule per alert sender. link_regex: group 1 = job id.
+  # LinkedIn's email layout changes now and then. If parsing looks off, run:
+  #   python -m jobagent dump-email --rule linkedin
+  # and adjust here.
+  rules:
+    - name: linkedin
+      from: "jobalerts-noreply@linkedin.com OR jobs-listings@linkedin.com OR jobs-noreply@linkedin.com"
+      link_regex: "linkedin\\.com/(?:comm/)?jobs/view/(?:[^/?\"]*-)?(\\d{6,})"
+      url_template: "https://www.linkedin.com/jobs/view/{id}"
+    # Subscribe to Bdjobs / other job alerts, open one real email, then enable a rule like this:
+    # - name: bdjobs
+    #   from: "bdjobs.com"
+    #   link_regex: "bdjobs\\.com/[^\"]*?details/(\\d+)"
+    #   url_template: "https://bdjobs.com/h/details/{id}"
+
+# ---------------- how to score ----------------
+scoring:
+  shortlist_threshold: 45
+
+  # Best matching phrase in the JOB TITLE gives these points (max 40)
+  target_titles:
+    - {phrase: "shopify developer", points: 40}
+    - {phrase: "shopify front-end developer", points: 40}
+    - {phrase: "shopify frontend developer", points: 40}
+    - {phrase: "shopify expert", points: 36}
+    - {phrase: "shopify", points: 32}
+    - {phrase: "liquid developer", points: 34}
+    - {phrase: "frontend developer", points: 32}
+    - {phrase: "front-end developer", points: 32}
+    - {phrase: "front end developer", points: 32}
+    - {phrase: "frontend engineer", points: 32}
+    - {phrase: "front-end engineer", points: 32}
+    - {phrase: "react developer", points: 30}
+    - {phrase: "react engineer", points: 30}
+    - {phrase: "ecommerce developer", points: 30}
+    - {phrase: "e-commerce developer", points: 30}
+    - {phrase: "web developer", points: 24}
+    - {phrase: "full stack developer", points: 16}
+    - {phrase: "full-stack developer", points: 16}
+    # --- government / IT-adjacent ---
+    - {phrase: "assistant programmer", points: 36}
+    - {phrase: "it officer", points: 32}
+    - {phrase: "system analyst", points: 30}
+    - {phrase: "systems analyst", points: 30}
+    - {phrase: "software developer", points: 28}
+    - {phrase: "programmer", points: 28}
+    - {phrase: "technical support engineer", points: 24}
+    - {phrase: "it auditor", points: 26}
+    # --- graduate / trainee / bank / MNC (not tech-only) ---
+    - {phrase: "management trainee officer", points: 30}
+    - {phrase: "probationary officer", points: 30}
+    - {phrase: "management trainee", points: 28}
+    - {phrase: "trainee officer", points: 28}
+    - {phrase: "graduate trainee", points: 28}
+    - {phrase: "executive trainee", points: 24}
+    - {phrase: "assistant director", points: 28}
+    - {phrase: "business analyst", points: 26}
+    - {phrase: "data analyst", points: 24}
+    - {phrase: "product analyst", points: 22}
+    - {phrase: "project coordinator", points: 20}
+    - {phrase: "ecommerce executive", points: 28}
+    - {phrase: "e-commerce executive", points: 28}
+    - {phrase: "ecommerce specialist", points: 28}
+    - {phrase: "e-commerce specialist", points: 28}
+    - {phrase: "ecommerce manager", points: 22}
+    - {phrase: "customer success", points: 18}
+    # --- security / GRC (career track you are building) ---
+    - {phrase: "information security", points: 24}
+    - {phrase: "cyber security", points: 24}
+    - {phrase: "security analyst", points: 24}
+    - {phrase: "risk analyst", points: 22}
+    - {phrase: "compliance officer", points: 20}
+    - {phrase: "grc", points: 24}
+    - {phrase: "senior officer", points: 16}
+    - {phrase: "officer", points: 10}
+    - {phrase: "software engineer", points: 12}
+    - {phrase: "developer", points: 8}
+
+  # Skill found in title / tags / description adds its weight. Capped by skills_cap.
+  skills_cap: 40
+  skills:
+    shopify: 18
+    liquid: 14
+    react: 8
+    javascript: 6
+    ecommerce: 4
+    theme: 4
+    tailwind: 4
+    typescript: 3
+    nextjs: 3
+    html: 2
+    css: 2
+    firebase: 2
+    nodejs: 2
+    figma: 2
+    sql: 2
+    mongodb: 2
+    restapi: 2
+    git: 1
+  skill_aliases:
+    sql: [sql, mysql]
+    mongodb: [mongodb, mongo]
+    restapi: ["rest api", "rest apis", restful, "api integration"]
+    ecommerce: [ecommerce, e-commerce, "e commerce"]
+    theme: ["theme development", "theme customization", "shopify theme", "themes"]
+    tailwind: [tailwind, "tailwind css", tailwindcss]
+    nextjs: ["next.js", nextjs]
+    nodejs: ["node.js", nodejs, "node js"]
+    javascript: [javascript, "java script"]
+    html: [html, html5]
+    css: [css, css3]
+
+  # Location (field first, then description). +good_location_points if it fits Bangladesh/remote-worldwide.
+  good_location_points: 15
+  good_locations: [bangladesh, dhaka, chattogram, chittagong, worldwide, anywhere, global, "work from anywhere", asia, apac, "south asia", remote]
+  restricted_penalty: 25
+  # If the LOCATION FIELD only names these regions (and no good location) -> penalty
+  restricted_regions: [emea, usa, "united states", "us only", canada, uk, "united kingdom", europe, eu, germany, france, spain, netherlands, australia, "new zealand", latam, "latin america", "north america", brazil, mexico, india, philippines, "south africa"]
+  # Explicit restrictions in the description text (regex, lowercase)
+  restricted_patterns:
+    - "\\b(us|usa|u\\.s\\.|uk|eu|canada)[- ]?(only|based only|residents only)\\b"
+    - "must (be|reside|live) (located )?in (the )?(us|usa|united states|uk|united kingdom|eu|europe|canada)"
+    - "(us|united states|uk|european|canadian) (citizens?|work authori[sz]ation) (only|required)"
+
+
+  # Eligibility by degree. You are a CSE graduate, so "any discipline" and CS/IT roles both fit.
+  eligibility:
+    match_points: 8
+    any_discipline_terms: ["any discipline", "any subject", "any graduate", "graduate in any", "any degree", "any background"]
+    cse_terms: ["computer science", cse, "information technology", ict, "computer engineering", "software engineering", "any engineering"]
+    mismatch_penalty: 25
+    mismatch_terms: [mbbs, "civil engineering", pharmacy, agriculture, "mechanical engineering", "chemical engineering", textile, llb, veterinary, nursing, "electrical engineering"]
+
+  # Salary awareness (monthly BDT). Edit target/floor to your real numbers.
+  salary:
+    usd_to_bdt: 122
+    floor_monthly_bdt: 35000     # below this -> penalty
+    target_monthly_bdt: 60000    # at/above -> bonus; 1.5x target -> max bonus
+    bonus_points: 15
+    below_floor_penalty: 10
+    # Govt pay scales (e.g. Grade-9: 44,000-1,05,900) are judged by their starting basic pay.
+
+  # Experience gap penalties (required years - your years)
+  seniority_title_keywords: [senior, sr, lead, principal, staff, head, manager, architect, director, "vp"]
+  seniority_title_penalty: 20
+  junior_title_keywords: [junior, jr, entry, associate, trainee, graduate]
+  junior_title_bonus: 5
+  experience_gap_penalties: {"1": 5, "2": 15, "4": 30}   # gap >= key -> penalty
+
+  # Title contains any of these -> score 0
+  exclude_title_keywords: [sales, recruiter, intern, internship, "customer support", "account manager", "data scientist", devops, "java developer", ios, android, "marketing manager", "seo specialist"]

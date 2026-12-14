@@ -1,0 +1,116 @@
+# ============================================================
+# MASTER CV: single source of truth. The tailoring step may REORDER, SELECT and REWORD from this,
+# but may never add a skill, employer, degree or number that is not here.
+# Items marked  # CONFIRM  are small additions beyond your PDF: check them.
+# ============================================================
+
+name: Sheikh Rubaeid Sanjid
+contact:
+  location: "Uttara, Dhaka-1230, Bangladesh"
+  phone: "+880 1680757025"
+  email: rubaeid.sanjid@gmail.com
+  linkedin: linkedin.com/in/rubaeid-sanjid
+  github: github.com/Rubaeid-Sanjid
+  portfolio: rubaeid-sanjid-portfolio.netlify.app
+
+# Headline per track (the line under your name). Uses only your real skills.
+headlines:
+  shopify: "Shopify Developer | Liquid, JavaScript, HTML5 & CSS3"
+  frontend: "Frontend Developer | React.js, Next.js & Modern JavaScript"
+  fullstack: "Full-Stack Developer | React.js, Next.js, Node.js & MongoDB"
+  govt_it: "Computer Science & Engineering Graduate | Web Application Development"
+  graduate: "Computer Science & Engineering Graduate | CGPA 3.60/4.00 | Client Communication & Problem Solving"
+
+# Skills. `aliases` are the words a job post might use for the same skill (for matching only).
+skills:
+  Frontend:
+    - {name: "HTML5", aliases: [html, html5]}
+    - {name: "CSS3", aliases: [css, css3]}
+    - {name: "React.js", aliases: [react, reactjs, "react.js"]}
+    - {name: "Next.js", aliases: [next.js, nextjs]}
+    - {name: "Tailwind CSS", aliases: [tailwind, "tailwind css"]}
+    - {name: "JavaScript (ES6+)", aliases: [javascript, es6, js]}
+    - {name: "React Router", aliases: ["react router"]}
+    - {name: "Shopify (CMS)", aliases: [shopify]}
+    - {name: "Liquid", aliases: [liquid]}        # CONFIRM: day-job Shopify theme work; not written in your PDF
+  Backend:
+    - {name: "Node.js", aliases: [node, nodejs, "node.js"]}
+    - {name: "Express.js", aliases: [express, expressjs, "express.js"]}
+    - {name: "Firebase", aliases: [firebase]}
+  Database:
+    - {name: "MongoDB", aliases: [mongodb, mongo]}
+    - {name: "MySQL", aliases: [mysql, sql]}
+  "Tools & Libraries":
+    - {name: "Git/GitHub", aliases: [git, github]}
+    - {name: "VS Code", aliases: ["vs code", vscode]}
+    - {name: "REST APIs", aliases: ["rest api", "rest apis", restful, api]}
+interpersonal: [Communication, Teamwork, Problem Solving, Responsibility, Adaptability]
+
+experience:
+  - title: Frontend Developer
+    company: Softvence Agency
+    start: August 2025
+    end: October 2026          # CONFIRM: your PDF says Oct 2026. Still working there?
+    bullets:
+      - id: build
+        text: "Developing and maintaining responsive web applications using Shopify (CMS)"
+        shopify: "Developed and maintained responsive Shopify storefronts, customizing themes with Liquid, HTML5, CSS3 and JavaScript"   # CONFIRM
+        tags: [shopify, frontend, ecommerce]
+      - id: team
+        text: "Collaborating with team members to implement modern UI/UX designs and frontend functionalities"
+        tags: [frontend, ui, teamwork]
+      - id: client
+        text: "Communicating directly with clients to gather requirements, discuss project progress, and maintain effective coordination for successful project delivery"
+        tags: [client, communication, coordination]
+      - id: debug
+        text: "Participating in project discussions, debugging, and continuous feature improvements"
+        tags: [debugging, teamwork]
+
+projects:
+  - name: ClassNet
+    subtitle: Virtual Classroom Management System
+    kind: Team Project
+    tech: [React JS, Tailwind CSS, Firebase, Express JS, Mongoose]
+    tags: [fullstack, react, firebase, express, mongodb, auth, education]
+    bullets:
+      - "Teachers can create classrooms with a unique code and students can join classrooms with code"
+      - "Provides a forum for text-based discussions between students and teachers"
+      - "Allows teachers to create assignments, provide feedback, and mark submissions"
+      - "Allows students to download assignments and submit completed tasks"
+  - name: EduScholar
+    subtitle: Scholarship Management Website
+    tech: [React JS, Tailwind CSS, Firebase, Express JS, MongoDB]
+    tags: [fullstack, react, firebase, express, mongodb, roles, admin]
+    bullets:
+      - "Centralizes all scholarship data and allows easily adding, updating, and managing scholarship details"
+      - "Role management feature allows admin to assign and change user roles efficiently"
+      - "Streamlines application process, allowing students to apply and track status on one platform"
+  - name: TechTALKS
+    subtitle: Technology Blog Website
+    tech: [React JS, Tailwind CSS, Firebase, Express JS, MongoDB]
+    tags: [fullstack, react, firebase, express, mongodb, blog, community]
+    bullets:
+      - "Providing reliable information on the latest technology and helping users to stay informed"
+      - "A platform for engagement through posts and comments, creating a knowledgeable community"
+      - "Sharing resources to help users to develop new skills and stay competitive in tech"
+
+education:
+  - degree: "Bachelor of Science in Computer Science & Engineering"
+    school: "American International University-Bangladesh, Dhaka"
+    detail: "Graduation: January 2026 | CGPA: 3.60 / 4.00"
+  - degree: "Masters in Data Science (In Progress)"          # CONFIRM: specialization still Data Science?
+    school: ""
+    detail: ""
+  - degree: "Higher Secondary Certificate (HSC), Science Group"
+    school: "Uttara High School and College, Dhaka"
+    detail: "2020"
+  - degree: "Secondary School Certificate (SSC), Science Group"
+    school: "Milestone School and College, Dhaka"
+    detail: "2018"
+
+languages: [English, Bangla, Hindi]
+
+# Words allowed in generated text because they are real facts above (used by the safety check).
+facts:
+  degree_short: "BSc in Computer Science & Engineering from American International University-Bangladesh (graduated January 2026, CGPA 3.60/4.00)"
+  experience_short: "Shopify and frontend development at Softvence Agency (August 2025 - October 2026)"

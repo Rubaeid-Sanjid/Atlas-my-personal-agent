@@ -1,0 +1,10 @@
+requests>=2.31
+PyYAML>=6.0
+beautifulsoup4>=4.12
+# Gmail (reads LinkedIn / Bdjobs alert emails)
+google-api-python-client>=2.100
+google-auth-oauthlib>=1.2
+# Optional: LLM re-ranking (needs ANTHROPIC_API_KEY, billed separately from claude.ai)
+anthropic>=0.40
+# Dev
+pytest>=8.0
